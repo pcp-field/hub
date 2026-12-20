@@ -2860,6 +2860,15 @@ body.light-mode .offline-sync-badge.active{
 #page-sucker:not(:has(.sxo-shell))::before { content:"Loading Space Out…"; display:block; padding:18px; }
 #page-sucker.spaceout-load-failed:not(:has(.sxo-shell))::before { content:"Space Out could not load. Please refresh."; }
 </style>
+<style id="spaceout-brief-preview-style">
+#spaceout-brief-preview { box-sizing:border-box; width:min(440px,calc(100% - 28px)); max-height:85vh; max-height:85dvh; padding:18px; color:var(--text,#e6edf3); background:var(--bg2,#161b22); border:1px solid var(--border2,#30363d); border-radius:14px; }
+#spaceout-brief-preview::backdrop { background:#0008; }
+#spaceout-brief-preview h2 { margin:0 0 10px; font-size:18px; }
+#spaceout-brief-preview pre { max-height:55vh; max-height:55dvh; overflow:auto; margin:0 0 14px; font:inherit; font-size:14px; white-space:pre-wrap; overflow-wrap:anywhere; }
+#spaceout-brief-preview form { display:flex; justify-content:flex-end; gap:8px; }
+#spaceout-brief-preview button { min-height:44px; padding:8px 15px; font:inherit; color:inherit; background:var(--bg3,#21262d); border:1px solid var(--border2,#30363d); border-radius:9px; cursor:pointer; }
+#spaceout-brief-preview .spaceout-preview-share { color:#fff; background:var(--accent2,#1f6feb); border-color:transparent; }
+</style>
 </head>
 <body>
 <script id="pcp-safe-storage">
@@ -7377,11 +7386,35 @@ function initDailyJobLog(){
   }
 
   function shareSpaceOutBrief(){
-    var results = $('s-results');
-    if(!results || results.style.display === 'none'){
-      if(typeof window.calcSpaceOut === 'function') window.calcSpaceOut();
+    // Preview and share the same fresh result; never reuse another well's result.
+    if(typeof window.calcSpaceOut !== 'function') return;
+    window.calcSpaceOut();
+    var text = buildSpaceOutBrief();
+    var dialog = $('spaceout-brief-preview');
+    if(!dialog){
+      dialog = document.createElement('dialog');
+      dialog.id = 'spaceout-brief-preview';
+      dialog.setAttribute('aria-labelledby','spaceout-brief-preview-title');
+      dialog.innerHTML = '<h2 id="spaceout-brief-preview-title">Brief Report</h2>'
+        + '<pre class="spaceout-preview-text"></pre>'
+        + '<form method="dialog"><button type="submit" autofocus>Cancel</button>'
+        + '<button type="button" class="spaceout-preview-share">Share</button></form>';
+      document.body.appendChild(dialog);
+      dialog.querySelector('.spaceout-preview-share').addEventListener('click',function(){
+        if(!dialog.open) return;
+        var snapshot = dialog.querySelector('.spaceout-preview-text').textContent;
+        dialog.close();
+        shareText('Space Out Brief Report', snapshot);
+      });
     }
-    shareText('Space Out Brief Report', buildSpaceOutBrief());
+    if(typeof dialog.showModal !== 'function'){
+      alert('This browser does not support report preview. Use an updated browser to share.');
+      return;
+    }
+    if(!dialog.open){
+      dialog.querySelector('.spaceout-preview-text').textContent = text;
+      dialog.showModal();
+    }
   }
 
   function parseLocationMeta(){
