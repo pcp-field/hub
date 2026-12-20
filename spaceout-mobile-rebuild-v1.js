@@ -58,7 +58,7 @@
 #page-sucker .sxo-ready{font-size:10.5px;font-weight:800;color:var(--green);background:rgba(63,185,80,.10);border:1px solid rgba(63,185,80,.22);padding:5px 8px;border-radius:999px;}
 #page-sucker .sxo-result #s-results{display:block!important;margin:0!important;}
 #page-sucker .sxo-result #s-results>.divider,#page-sucker .sxo-result #s-results>.section-label{display:none!important;}
-#page-sucker .sxo-result .result-grid{grid-template-columns:repeat(2,1fr)!important;margin:0!important;gap:9px!important;}
+#page-sucker .sxo-result .result-grid{grid-template-columns:1fr!important;margin:0!important;gap:9px!important;}
 #page-sucker .sxo-result .result-box{border-radius:14px!important;padding:13px!important;}
 #page-sucker .sxo-result .result-box .r-value{font-size:24px!important;}
 #page-sucker .sxo-result .stickup-big{border-radius:16px!important;margin-top:10px!important;padding:14px!important;}

@@ -3291,8 +3291,8 @@ body.light-mode .offline-sync-badge.active{
 <div id="s-results" style="display:none">
 <div class="divider"></div>
 <p class="section-label">Results</p>
-<div class="result-grid">
-<div class="result-box">
+<div class="result-grid" style="grid-template-columns:1fr">
+<div class="result-box" style="display:none">
 <div class="r-label">S/w (calc)</div>
 <div class="r-value" id="s-res-sw">—</div>
 <div class="r-unit">inches</div>
@@ -12207,5 +12207,7 @@ function initDailyJobLog(){
 <script src="./spaceout-mobile-rebuild-v1.js?v=20261220-draft1" onerror="document.getElementById('page-sucker').classList.add('spaceout-load-failed')"></script>
 <script src="./spaceout-pro-rod-hotfix-v1.js?v=20260824-1952"></script>
 <script src="./spaceout-button-label-v1.js?v=20260825-1355"></script>
+<script src="./rotor-pullback-data.js"></script>
+<script src="./rotor-pullback.js"></script>
 </body>
 </html>
