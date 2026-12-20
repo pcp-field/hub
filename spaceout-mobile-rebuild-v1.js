@@ -134,12 +134,47 @@ body.light-mode #page-sucker .sxo-bottom{background:rgba(255,255,255,.93);}
     }
   }
 
+  // Save only this form's editable inputs. No network writes or saved calculations.
+  var DRAFT_KEY='pcp.hub.spaceout.draft.v1';
+  var DRAFT_FIELDS=['s-well','s-psd','s-rod-type','s-rod-size','s-dh','s-dh-ft',
+    's-adapter','s-pr','s-remain','s-bop','s-sr','s-below-pr','s-so','s-sw-chg'];
+
+  function saveDraft(){
+    try{
+      var values={};
+      DRAFT_FIELDS.forEach(function(id){var el=$(id); if(el) values[id]=el.value;});
+      window.localStorage.setItem(DRAFT_KEY,JSON.stringify(values));
+    }catch(e){}
+  }
+
+  function restoreDraft(){
+    try{
+      var raw=window.localStorage.getItem(DRAFT_KEY);
+      if(!raw) return;
+      var saved=JSON.parse(raw);
+      if(!saved || typeof saved!=='object' || Array.isArray(saved)) return;
+      DRAFT_FIELDS.forEach(function(id){
+        var el=$(id), value=saved[id];
+        if(!el || typeof value!=='string' || id==='s-dh-ft') return;
+        if(el.tagName==='SELECT' && !Array.prototype.some.call(el.options,function(o){return o.value===value;})) return;
+        el.value=value;
+      });
+      callUpdate();
+      var ft=$('s-dh-ft');
+      if(ft && typeof saved['s-dh-ft']==='string'){
+        ft.value=saved['s-dh-ft'];
+        if(typeof window.syncDriveheadInches==='function') window.syncDriveheadInches();
+      }
+    }catch(e){}
+  }
+
   function reset(){
     ['s-well','s-psd','s-adapter','s-pr','s-remain','s-bop','s-sr','s-below-pr','s-so','s-sw-chg'].forEach(function(id){
       var n=$(id); if(n) n.value='';
     });
     var result=$('sxo-result-v1'); if(result) result.classList.remove('show');
     var native=$('s-results'); if(native) native.style.display='none';
+    saveDraft();
     var well=$('s-well'); if(well) well.focus();
   }
 
@@ -221,7 +256,10 @@ body.light-mode #page-sucker .sxo-bottom{background:rgba(255,255,255,.93);}
     });
 
     callUpdate();
+    restoreDraft();
     syncMode();
+    page.addEventListener('input',function(e){if(e.target && DRAFT_FIELDS.indexOf(e.target.id)!==-1) saveDraft();});
+    page.addEventListener('change',function(e){if(e.target && DRAFT_FIELDS.indexOf(e.target.id)!==-1){saveDraft(); Promise.resolve().then(saveDraft);}});
   }
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',rebuild,{once:true});
