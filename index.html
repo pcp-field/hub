@@ -2855,6 +2855,11 @@ body.light-mode .offline-sync-badge.active{
 
 
 
+<style id="spaceout-current-only">
+#page-sucker > .card, #page-sucker > .calc-btn, #page-sucker > #s-results { display:none !important; }
+#page-sucker:not(:has(.sxo-shell))::before { content:"Loading Space Out…"; display:block; padding:18px; }
+#page-sucker.spaceout-load-failed:not(:has(.sxo-shell))::before { content:"Space Out could not load. Please refresh."; }
+</style>
 </head>
 <body>
 <script id="pcp-safe-storage">
@@ -12166,5 +12171,9 @@ function initDailyJobLog(){
 <script src="./file-manager-direct-v8.js?v=20260824-1735"></script>
 <script src="./file-manager-ios-fallback-v9.js?v=20260824-1752"></script>
 <script src="./file-manager-ios-fallback-v9.js?v=20260824-1742"></script>
+<script src="./spaceout-rebuild-prep-v1.js?v=20260824-1941"></script>
+<script src="./spaceout-mobile-rebuild-v1.js?v=20260824-1937" onerror="document.getElementById('page-sucker').classList.add('spaceout-load-failed')"></script>
+<script src="./spaceout-pro-rod-hotfix-v1.js?v=20260824-1952"></script>
+<script src="./spaceout-button-label-v1.js?v=20260825-1355"></script>
 </body>
 </html>
