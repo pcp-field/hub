@@ -64,7 +64,6 @@
       currentWeight = null;
       apply.disabled = true;
       const meters = Number(depth.value);
-      if (brand.value === 'lfkin' && isPro()) { result.textContent = 'LFKIN reference has no Corod / Pro Rod table.'; return; }
       if (!brand.value || !model.value) { result.textContent = 'Select a manufacturer and model.'; return; }
       if (brand.value === 'lfkin' && !size.value) { result.textContent = 'Select the rod size.'; return; }
       const item = brand.value === 'lfkin' ? data.lfkin.find(function (p) { return p.label === model.value + ' [' + size.value + ']'; }) : (data[brand.value] || []).find(function (p) { return String(p.id) === model.value; });
