@@ -49,7 +49,7 @@
     function populate() {
       model.replaceChildren(new Option('Select model', ''));
       if (brand.value === 'lfkin') {
-        [...new Set(data.lfkin.map(function (item) { return item.label.replace(/ \[.*\]$/, ''); }))].forEach(function (name) { model.add(new Option(name, name)); });
+        [...new Set(data.lfkin.map(function (item) { return item.label.replace(/ \[.*\]$/, ''); }))].forEach(function (name) { model.add(new Option(name.split('/').pop(), name)); });
       } else {
         (data[brand.value] || []).forEach(function (item) { model.add(new Option(item.label, String(item.id))); });
       }
